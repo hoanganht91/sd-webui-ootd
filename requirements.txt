@@ -11,3 +11,4 @@ accelerate
 tqdm
 ultralytics
 ninja
+diffusers==0.26.3
