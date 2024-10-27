@@ -49,7 +49,7 @@ if __name__ == "__main__":
 
     (masked_vton_img, mask, model_image, model_parse, body_mask) = cmm.generate(
         model_path=args.person_path,
-        category="fullbody",
+        category="head",
     )
     
     body_mask, body_masked = get_masked_image(model_image, body_mask)
