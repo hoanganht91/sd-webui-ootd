@@ -23,6 +23,7 @@ DEFAULT_CACHE = Path(__file__).parent.parent / ".cache"
 class GetMaskRequest(BaseModel):
     image: str
     mask_type: str = "fullbody"
+    mask_dialte: int = 0
 
 class TryOutfitRequest(BaseModel):
     cloth_image: str
@@ -83,6 +84,7 @@ def ootd_api(_: gr.Blocks, app: FastAPI):
     ):
         t = time.time()
         logger.info("/sdapi/v2/ootd/getmask start")
+        logger.info(f"Mask type: {data.mask_type}, Dialte: {data.mask_dialte}")
         try:
             (_, cloth_mask, model_image, model_parse, body_mask) = cmm.generate(
                 model_path=api.decode_base64_to_image(data.image),
@@ -96,6 +98,15 @@ def ootd_api(_: gr.Blocks, app: FastAPI):
 
         cloth_mask, cloth_masked = get_masked_image(model_image, cloth_mask)
         body_mask, body_masked = get_masked_image(model_image, body_mask)
+        
+        if data.mask_dialte > 0:
+            kernel = np.ones((data.mask_dialte, data.mask_dialte), np.uint8)
+            cloth_mask = cv2.dilate(np.array(cloth_mask), kernel, iterations=1)
+            cloth_mask = Image.fromarray(cloth_mask)
+        elif data.mask_dialte < 0:
+            kernel = np.ones((-data.mask_dialte, -data.mask_dialte), np.uint8)
+            cloth_mask = cv2.erode(np.array(cloth_mask), kernel, iterations=1)
+            cloth_mask = Image.fromarray(cloth_mask)
 
         logger.info(f"/sdapi/v2/ootd/getmask done in {(time.time() - t):.3f}")
         return [
