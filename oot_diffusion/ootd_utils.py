@@ -40,7 +40,7 @@ def refine_mask_ootd(mask):
 
 def get_mask_location(
     model_type: Literal["hd", "dc"],
-    category: Literal["upper_body", "lower_body", "dresses", "full_body", "head"],
+    category: Literal["upper_body", "lower_body", "dresses", "full_body", "head", "hair"],
     model_parse: Image.Image,
     keypoint: dict,
     width: int = 384,
@@ -139,6 +139,13 @@ def get_mask_location(
             + (parse_array == label_map["right_shoe"]).astype(np.float32)
         )
 
+        parser_mask_changeable += np.logical_and(
+            parse_array, np.logical_not(parser_mask_fixed)
+        )
+    elif category == "hair":
+        parse_mask = (
+            (parse_array == 2).astype(np.float32)
+        )
         parser_mask_changeable += np.logical_and(
             parse_array, np.logical_not(parser_mask_fixed)
         )
