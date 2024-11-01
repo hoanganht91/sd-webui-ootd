@@ -14,6 +14,7 @@ _category_get_mask_input = {
     "dress": "dresses",
     "fullbody": "full_body",
     "head": "head",
+    "hair": "hair"
 }
 
 DEFAULT_HG_ROOT = Path(os.getcwd()) / "oodt_models"
