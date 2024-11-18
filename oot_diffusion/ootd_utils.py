@@ -145,8 +145,9 @@ def get_mask_location(
         )
     elif category == "head":
         parse_mask = (
-            (parse_array == 1).astype(np.float32)
-            + (parse_array == 2).astype(np.float32)
+            (parse_array == 2).astype(np.float32)
+            + (parse_array == 3).astype(np.float32)
+            + (parse_array == 11).astype(np.float32)
         )
         
         parser_mask_fixed = (
