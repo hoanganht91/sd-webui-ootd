@@ -13,6 +13,7 @@ _category_get_mask_input = {
     "lowerbody": "lower_body",
     "dress": "dresses",
     "fullbody": "full_body",
+    "fullbody2": "full_body_2",
     "head": "head",
     "hair": "hair"
 }
